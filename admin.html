@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel | Ramanujan Talent Test</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">π</div>
+        <div>
+          <p class="brand-kicker">SPR High School × Learniz</p>
+          <h1 class="brand-title">Ramanujan Talent Test — Admin</h1>
+        </div>
+      </div>
+
+      <nav class="header-nav" aria-label="Admin Navigation">
+        <a href="index.html" class="nav-pill" style="text-decoration:none;">← Student Portal</a>
+        <button type="button" id="logoutBtn" class="nav-pill hidden">Lock</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <div id="adminBanner" class="status-banner hidden" role="alert"></div>
+
+    <!-- Passcode Gate -->
+    <section id="authGate" class="card auth-gate-card">
+      <div class="card-header">
+        <div>
+          <h3>Organizer Login</h3>
+          <p>Enter the admin passcode configured in <code>config.js</code> to view registered student data.</p>
+        </div>
+      </div>
+      <form id="authForm" class="lookup-form">
+        <input type="password" id="passcodeInput" placeholder="Enter admin passcode" required />
+        <button type="submit" class="btn btn-primary">Unlock Dashboard</button>
+      </form>
+    </section>
+
+    <!-- Admin Dashboard -->
+    <section id="dashboardSection" class="hidden">
+      <!-- Summary Cards -->
+      <div class="admin-stats-grid">
+        <div class="card admin-stat-card">
+          <span class="admin-stat-label">Total Registrations</span>
+          <strong class="admin-stat-value" id="statTotal">0</strong>
+        </div>
+        <div class="card admin-stat-card">
+          <span class="admin-stat-label">Roll Numbers Assigned</span>
+          <strong class="admin-stat-value" id="statAssigned">0</strong>
+        </div>
+        <div class="card admin-stat-card">
+          <span class="admin-stat-label">Pending Roll Numbers</span>
+          <strong class="admin-stat-value" id="statPending">0</strong>
+        </div>
+        <div class="card admin-stat-card">
+          <span class="admin-stat-label">Rooms Allocated</span>
+          <strong class="admin-stat-value" id="statRooms">0</strong>
+        </div>
+      </div>
+
+      <!-- Class-wise Breakdown -->
+      <div class="card no-print" style="margin-bottom: 20px;">
+        <div class="admin-toolbar">
+          <div class="class-pills" id="classBreakdown"></div>
+          <div class="admin-actions">
+            <button type="button" id="refreshBtn" class="btn btn-ghost">Refresh</button>
+            <button type="button" id="printTableBtn" class="btn btn-ghost">Print List</button>
+            <button type="button" id="exportCsvBtn" class="btn btn-primary">Export CSV</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filters & Table -->
+      <div class="card">
+        <div class="admin-filters no-print">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search by Name, Roll No, Aadhar, Mobile, or School..."
+          />
+          <select id="classFilter">
+            <option value="">All Classes</option>
+            <option value="Class 6">Class 6</option>
+            <option value="Class 7">Class 7</option>
+            <option value="Class 8">Class 8</option>
+            <option value="Class 9">Class 9</option>
+            <option value="Class 10">Class 10</option>
+          </select>
+          <select id="roomFilter">
+            <option value="">All Rooms</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Photo</th>
+                <th>Roll No</th>
+                <th>Student Name</th>
+                <th>DOB</th>
+                <th>Class</th>
+                <th>Father's Name</th>
+                <th>School with Address</th>
+                <th>Parent Mobile</th>
+                <th>Aadhar</th>
+                <th>Room</th>
+                <th class="no-print">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="studentsTableBody">
+              <tr>
+                <td colspan="12" class="empty-cell">Loading registrations...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Edit Student Modal -->
+    <div id="editModal" class="modal-overlay hidden no-print" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+      <div class="modal-card card">
+        <div class="card-header">
+          <div>
+            <h3 id="editModalTitle">Edit Student Details</h3>
+            <p>Update student information, Roll Number, or Room assignment.</p>
+          </div>
+          <button type="button" id="closeEditModal" class="btn btn-ghost" style="padding: 6px 12px;">✕</button>
+        </div>
+        <form id="editStudentForm">
+          <input type="hidden" id="editRecordIndex" />
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="editRollNumber">Roll Number</label>
+              <input type="text" id="editRollNumber" required />
+            </div>
+            <div class="form-group">
+              <label for="editRoom">Room No.</label>
+              <input type="text" id="editRoom" placeholder="Optional" />
+            </div>
+            <div class="form-group">
+              <label for="editName">Student Name</label>
+              <input type="text" id="editName" required />
+            </div>
+            <div class="form-group">
+              <label for="editGender">Gender</label>
+              <select id="editGender" required>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="editFatherName">Father's Name</label>
+              <input type="text" id="editFatherName" required />
+            </div>
+            <div class="form-group">
+              <label for="editDob">Date of Birth (DD-MM-YYYY)</label>
+              <input type="text" id="editDob" placeholder="DD-MM-YYYY" maxlength="10" required />
+            </div>
+            <div class="form-group">
+              <label for="editClass">Class Studying</label>
+              <select id="editClass" required>
+                <option value="Class 6">Class 6</option>
+                <option value="Class 7">Class 7</option>
+                <option value="Class 8">Class 8</option>
+                <option value="Class 9">Class 9</option>
+                <option value="Class 10">Class 10</option>
+              </select>
+            </div>
+            <div class="form-group full-width">
+              <label for="editSchool">School with Address</label>
+              <input type="text" id="editSchool" required />
+            </div>
+            <div class="form-group">
+              <label for="editPhone">Parent Mobile</label>
+              <input type="tel" id="editPhone" maxlength="10" required />
+            </div>
+            <div class="form-group">
+              <label for="editAadhar">Aadhar Number</label>
+              <input type="text" id="editAadhar" maxlength="12" required />
+            </div>
+            <div class="form-group full-width">
+              <label for="editAddress">Residential Address</label>
+              <textarea id="editAddress" rows="2" required></textarea>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+            <button type="button" id="cancelEditBtn" class="btn btn-ghost">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-inner">
+      <p>© <span id="yearNow"></span> Ramanujan Talent Test · SPR High School × Learniz</p>
+      <p class="footer-note" id="modeNote">Admin Dashboard</p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

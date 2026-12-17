@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ramanujan Talent Test | SPR High School × Learniz</title>
+  <meta name="description" content="Official registration and Hall Ticket portal for the Ramanujan Talent Test presented by SPR High School in collaboration with Learniz." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">π</div>
+        <div>
+          <p class="brand-kicker">SPR High School × Learniz</p>
+          <h1 class="brand-title">Ramanujan Talent Test</h1>
+        </div>
+      </div>
+
+      <nav class="header-nav" aria-label="Primary">
+        <button type="button" class="nav-pill active" data-tab="register">Register</button>
+        <button type="button" class="nav-pill" data-tab="lookup">Hall Ticket</button>
+        <button type="button" class="nav-pill" data-tab="guidelines">Exam Info</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Hero Banner -->
+    <section class="hero-card">
+      <div class="hero-text">
+        <span class="hero-chip">SPR High School × Learniz · Annual Mathematics &amp; Aptitude Olympiad</span>
+        <h2>Ramanujan Talent Test</h2>
+        <p class="hero-subtitle">Discovering Young Mathematical Minds</p>
+        <p class="hero-desc">
+          Complete your registration in under 2 minutes with zero login required.
+          Instant room allocation and downloadable Hall Ticket upon lookup.
+        </p>
+      </div>
+      <div class="hero-watermark" aria-hidden="true">π</div>
+    </section>
+
+    <!-- Status Toast / Alert -->
+    <div id="statusBanner" class="status-banner hidden" role="alert"></div>
+
+    <!-- TAB 1: REGISTRATION -->
+    <section id="tab-register" class="tab-panel active" aria-labelledby="registerHeading">
+      <div class="card form-card">
+        <div class="card-header">
+          <div>
+            <h3 id="registerHeading">Student Registration Form</h3>
+            <p>Please enter accurate details as per school records. Duplicate Aadhar or Mobile + Name entries are automatically detected.</p>
+          </div>
+          <span class="required-note">* Required fields</span>
+        </div>
+
+        <form id="registrationForm" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="studentName">Student Full Name <span class="req">*</span></label>
+              <input type="text" id="studentName" name="name" placeholder="e.g. Aarav Sharma" required autocomplete="name" />
+              <small class="field-error"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="gender">Gender <span class="req">*</span></label>
+              <select id="gender" name="gender" required>
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+              <small class="field-error"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="fatherName">Father's / Guardian's Name <span class="req">*</span></label>
+              <input type="text" id="fatherName" name="fatherName" placeholder="e.g. Rajesh Sharma" required />
+              <small class="field-error"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="dob">Date of Birth (DD-MM-YYYY) <span class="req">*</span></label>
+              <input type="text" id="dob" name="dob" placeholder="DD-MM-YYYY (e.g. 15-08-2012)" maxlength="10" inputmode="numeric" required />
+              <small class="field-error"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="studentClass">Class Studying <span class="req">*</span></label>
+              <select id="studentClass" name="studentClass" required>
+                <option value="">Select Class</option>
+                <option value="Class 6">Class 6</option>
+                <option value="Class 7">Class 7</option>
+                <option value="Class 8">Class 8</option>
+                <option value="Class 9">Class 9</option>
+                <option value="Class 10">Class 10</option>
+              </select>
+              <small class="field-error"></small>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="schoolName">School with Address <span class="req">*</span></label>
+              <input type="text" id="schoolName" name="schoolName" placeholder="e.g. SPR High School, Main Road, Town/City" required />
+              <small class="field-error"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Parent Mobile Number <span class="req">*</span></label>
+              <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" maxlength="10" inputmode="numeric" required />
+              <small class="field-error"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="aadhar">Student Aadhar Number <span class="req">*</span></label>
+              <input type="text" id="aadhar" name="aadhar" placeholder="12-digit Aadhar (e.g. 1234 5678 9012)" maxlength="14" inputmode="numeric" required />
+              <small class="field-error"></small>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="address">Residential Address <span class="req">*</span></label>
+              <textarea id="address" name="address" rows="2" placeholder="House No, Street, Village / Town, District" required></textarea>
+              <small class="field-error"></small>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="photoInput">Student Passport Photo <span class="req">*</span></label>
+              <div class="photo-uploader">
+                <div class="photo-preview-box" id="photoPreviewBox">
+                  <img id="photoPreviewImg" alt="Student preview" class="hidden" />
+                  <span id="photoPlaceholder">No photo selected</span>
+                </div>
+                <div class="photo-controls">
+                  <input type="file" id="photoInput" accept=".jpg,.jpeg,image/jpeg" required />
+                  <p class="photo-hint">
+                    Passport photo format must be <strong>.jpg</strong> and size <strong>less than 600 KB</strong>.
+                  </p>
+                  <span id="photoSizeInfo" class="photo-size-info"></span>
+                </div>
+              </div>
+              <small class="field-error" id="photoError"></small>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="submitBtn" class="btn btn-primary">
+              <span class="btn-text">Submit Registration</span>
+              <span class="spinner hidden" aria-hidden="true"></span>
+            </button>
+            <button type="reset" id="resetBtn" class="btn btn-ghost">Clear Form</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 2: HALL TICKET LOOKUP -->
+    <section id="tab-lookup" class="tab-panel" aria-labelledby="lookupHeading">
+      <div class="card lookup-card">
+        <div class="card-header">
+          <div>
+            <h3 id="lookupHeading">Download / Print Hall Ticket</h3>
+            <p>Enter your 6-digit Roll Number, 12-digit Aadhar Number, or 10-digit Parent Mobile Number.</p>
+          </div>
+        </div>
+
+        <form id="lookupForm" class="lookup-form">
+          <input
+            type="text"
+            id="lookupQuery"
+            placeholder="Enter Roll Number (e.g. 600001), Aadhar, or Mobile Number"
+            required
+          />
+          <button type="submit" id="lookupBtn" class="btn btn-primary">
+            <span class="btn-text">Find Hall Ticket</span>
+            <span class="spinner hidden" aria-hidden="true"></span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Hall Ticket Display -->
+      <div id="hallTicketWrapper" class="hall-ticket-wrapper hidden">
+        <div class="ticket-actions no-print">
+          <button type="button" id="printTicketBtn" class="btn btn-primary">Print / Save as PDF</button>
+          <button type="button" id="newRegBtn" class="btn btn-ghost">Register Another Student</button>
+        </div>
+
+        <article id="hallTicketCard" class="hall-ticket">
+          <div class="ht-top-strip">HALL TICKET (CANDIDATE'S COPY)</div>
+
+          <header class="ht-header">
+            <div class="ht-logo-box" aria-hidden="true">π</div>
+            <div class="ht-title-block">
+              <p class="ht-org">SPR HIGH SCHOOL × LEARNIZ</p>
+              <h3>RAMANUJAN TALENT TEST</h3>
+              <p class="ht-sub">ADMISSION CERTIFICATE / OFFICIAL HALL TICKET</p>
+            </div>
+          </header>
+
+          <!-- Main Candidate Grid (matches official admission certificate layout) -->
+          <div class="ht-main-grid">
+            <div class="ht-info-col">
+              <div class="ht-row ht-row-2">
+                <div class="ht-cell">
+                  <span class="ht-lbl">Candidate Name &amp; Father's Name</span>
+                  <strong class="ht-val" id="tkName">—</strong>
+                  <span class="ht-subval">S/o / D/o: <span id="tkFatherName">—</span></span>
+                  <span class="ht-subval">Address: <span id="tkAddress">—</span></span>
+                </div>
+                <div class="ht-cell ht-cell-center">
+                  <span class="ht-lbl">Gender</span>
+                  <strong class="ht-val" id="tkGender">—</strong>
+                </div>
+                <div class="ht-cell ht-cell-center">
+                  <span class="ht-lbl">Date of Birth</span>
+                  <strong class="ht-val" id="tkDob">—</strong>
+                </div>
+              </div>
+
+              <div class="ht-row ht-row-3">
+                <div class="ht-cell">
+                  <span class="ht-lbl">Roll Number</span>
+                  <strong class="ht-val ht-roll" id="tkRollNumber">—</strong>
+                </div>
+                <div class="ht-cell">
+                  <span class="ht-lbl">Class Studying</span>
+                  <strong class="ht-val" id="tkClass">—</strong>
+                </div>
+                <div class="ht-cell">
+                  <span class="ht-lbl">Room No.</span>
+                  <strong class="ht-val ht-room-empty" id="tkRoom"></strong>
+                </div>
+              </div>
+
+              <div class="ht-row">
+                <div class="ht-cell">
+                  <span class="ht-lbl">School with Address</span>
+                  <strong class="ht-val" id="tkSchool">—</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="ht-photo-col">
+              <div class="ht-photo-frame">
+                <img id="tkPhoto" alt="Candidate Passport Photo" />
+              </div>
+              <div class="ht-cand-sign">Candidate Signature</div>
+            </div>
+          </div>
+
+          <!-- Examination Venue & Schedule -->
+          <div class="ht-section-bar">SCHEDULE &amp; EXAMINATION CENTER</div>
+          <div class="ht-venue-grid">
+            <div class="ht-cell">
+              <span class="ht-lbl">Date &amp; Time of Examination</span>
+              <strong class="ht-val">20-12-2026</strong>
+              <span class="ht-subval">10:00 AM to 12:00 PM</span>
+            </div>
+            <div class="ht-cell">
+              <span class="ht-lbl">Examination</span>
+              <strong class="ht-val">Ramanujan Talent Test</strong>
+            </div>
+            <div class="ht-cell">
+              <span class="ht-lbl">Name and Address of Examination Center</span>
+              <strong class="ht-val">Vasista Degree College, Kamareddy</strong>
+            </div>
+          </div>
+
+          <div class="ht-sign-strip">
+            <div class="ht-sign-box">Invigilator Signature</div>
+            <div class="ht-sign-box">Authorized Signatory (SPR High School × Learniz)</div>
+          </div>
+
+          <footer class="ht-instructions">
+            <h4>IMPORTANT INSTRUCTIONS FOR CANDIDATES</h4>
+            <ol>
+              <li>Carry the hardcopy of hallticket to examination centre.</li>
+              <li>Carry the original Aadhar card or any Identity proof.</li>
+              <li>Carry the Blue or Black Point pen.</li>
+              <li>Dont carry the Electronic gadgets.</li>
+              <li>Please carry the Bonafide Certificate.</li>
+              <li>Student must report to the examination center 30min Prior.</li>
+            </ol>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 3: EXAM INFO -->
+    <section id="tab-guidelines" class="tab-panel" aria-labelledby="infoHeading">
+      <div class="info-grid">
+        <div class="card info-card">
+          <h3 id="infoHeading">Roll Number Format</h3>
+          <p>Roll numbers are uniformly 6 digits, prefixed by the student's class:</p>
+          <ul class="clean-list">
+            <li><strong>Class 6:</strong> <code>060001</code>, <code>060002</code>, ...</li>
+            <li><strong>Class 7:</strong> <code>070001</code>, <code>070002</code>, ...</li>
+            <li><strong>Class 8:</strong> <code>080001</code>, <code>080002</code>, ...</li>
+            <li><strong>Class 9:</strong> <code>090001</code>, <code>090002</code>, ...</li>
+            <li><strong>Class 10:</strong> <code>100001</code>, <code>100002</code>, ...</li>
+          </ul>
+        </div>
+
+        <div class="card info-card">
+          <h3>Examination Center &amp; Lookup</h3>
+          <p><strong>Center:</strong> Vasista Degree College, Kamareddy<br /><strong>Exam Date &amp; Time:</strong> 20-12-2026 · 10:00 AM to 12:00 PM</p>
+          <p>You can retrieve your Hall Ticket anytime using any of the following:</p>
+          <ul class="clean-list">
+            <li>6-digit Roll Number (once assigned)</li>
+            <li>12-digit Student Aadhar Number</li>
+            <li>10-digit Parent Mobile Number</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-inner">
+      <p>© <span id="yearNow"></span> Ramanujan Talent Test · SPR High School × Learniz</p>
+      <p class="footer-note">Zero-login registration portal · <a href="admin.html" class="footer-link">Admin Panel</a></p>
+    </div>
+  </footer>
+
+  <!-- Backend configuration & app scripts -->
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

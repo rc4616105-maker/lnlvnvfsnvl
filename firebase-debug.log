@@ -1,0 +1,66 @@
+[debug] [2026-12-14T06:40:04.348Z] ----------------------------------------------------------------------
+[debug] [2026-12-14T06:40:04.350Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\T Venkatesh\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js deploy --only hosting firestore --project ramanujan-talent-2026
+[debug] [2026-12-14T06:40:04.350Z] CLI Version:   15.30.2
+[debug] [2026-12-14T06:40:04.350Z] Platform:      win32
+[debug] [2026-12-14T06:40:04.350Z] Node Version:  v24.19.0
+[debug] [2026-12-14T06:40:04.350Z] Detected Agent: antigravity
+[debug] [2026-12-14T06:40:04.350Z] Time:          Mon Dec 14 2026 12:10:04 GMT+0530 (India Standard Time)
+[debug] [2026-12-14T06:40:04.350Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-12-14T06:40:07.527Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-12-14T06:40:07.527Z] > authorizing via signed-in user (ravi.thipirisetti@gmail.com)
+[debug] [2026-12-14T06:40:07.527Z] [iam] checking project ramanujan-talent-2026 for permissions ["datastore.indexes.create","datastore.indexes.delete","datastore.indexes.list","datastore.indexes.update","firebase.projects.get","firebasehosting.sites.update"]
+[debug] [2026-12-14T06:40:07.536Z] Checked if tokens are valid: true, expires at: 1797233907414
+[debug] [2026-12-14T06:40:07.536Z] Checked if tokens are valid: true, expires at: 1797233907414
+[debug] [2026-12-14T06:40:07.537Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/ramanujan-talent-2026:testIamPermissions [none]
+[debug] [2026-12-14T06:40:07.537Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/ramanujan-talent-2026:testIamPermissions  x-goog-user-project=ramanujan-talent-2026
+[debug] [2026-12-14T06:40:07.537Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/ramanujan-talent-2026:testIamPermissions {"permissions":["datastore.indexes.create","datastore.indexes.delete","datastore.indexes.list","datastore.indexes.update","firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-12-14T06:40:09.229Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/ramanujan-talent-2026:testIamPermissions 200
+[debug] [2026-12-14T06:40:09.229Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/ramanujan-talent-2026:testIamPermissions {"permissions":["datastore.indexes.create","datastore.indexes.delete","datastore.indexes.list","datastore.indexes.update","firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-12-14T06:40:09.229Z] Checked if tokens are valid: true, expires at: 1797233907414
+[debug] [2026-12-14T06:40:09.230Z] Checked if tokens are valid: true, expires at: 1797233907414
+[debug] [2026-12-14T06:40:09.230Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/ramanujan-talent-2026 [none]
+[debug] [2026-12-14T06:40:09.780Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/ramanujan-talent-2026 200
+[debug] [2026-12-14T06:40:09.781Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/ramanujan-talent-2026 {"projectId":"ramanujan-talent-2026","projectNumber":"611521664300","displayName":"Ramanujan Talent Test","name":"projects/ramanujan-talent-2026","resources":{"hostingSite":"ramanujan-talent-2026"},"state":"ACTIVE","labels":{"firebase":"enabled"},"etag":"1_9d1758f4-a0cf-4662-955f-90cba82a61d5"}
+[info] 
+[info] === Deploying to 'ramanujan-talent-2026'...
+[info] 
+[info] i  deploying firestore, hosting 
+[info] i  firestore: ensuring required API firestore.googleapis.com is enabled... 
+[debug] [2026-12-14T06:40:09.785Z] Checked if tokens are valid: true, expires at: 1797233907414
+[debug] [2026-12-14T06:40:09.785Z] Checked if tokens are valid: true, expires at: 1797233907414
+[debug] [2026-12-14T06:40:09.785Z] >>> [apiv2][query] GET https://serviceusage.googleapis.com/v1/projects/ramanujan-talent-2026/services/firestore.googleapis.com [none]
+[debug] [2026-12-14T06:40:09.785Z] >>> [apiv2][(partial)header] GET https://serviceusage.googleapis.com/v1/projects/ramanujan-talent-2026/services/firestore.googleapis.com  x-goog-user-project=ramanujan-talent-2026
+[debug] [2026-12-14T06:40:11.735Z] <<< [apiv2][status] GET https://serviceusage.googleapis.com/v1/projects/ramanujan-talent-2026/services/firestore.googleapis.com 200
+[debug] [2026-12-14T06:40:11.735Z] <<< [apiv2][body] GET https://serviceusage.googleapis.com/v1/projects/ramanujan-talent-2026/services/firestore.googleapis.com [omitted]
+[warn] !  firestore: missing required API firestore.googleapis.com. Enabling now... 
+[debug] [2026-12-14T06:40:11.736Z] Checked if tokens are valid: true, expires at: 1797233907414
+[debug] [2026-12-14T06:40:11.736Z] Checked if tokens are valid: true, expires at: 1797233907414
+[debug] [2026-12-14T06:40:11.736Z] >>> [apiv2][query] POST https://serviceusage.googleapis.com/v1/projects/ramanujan-talent-2026/services/firestore.googleapis.com:enable [none]
+[debug] [2026-12-14T06:40:11.736Z] >>> [apiv2][(partial)header] POST https://serviceusage.googleapis.com/v1/projects/ramanujan-talent-2026/services/firestore.googleapis.com:enable  x-goog-user-project=ramanujan-talent-2026
+[debug] [2026-12-14T06:40:13.613Z] <<< [apiv2][status] POST https://serviceusage.googleapis.com/v1/projects/ramanujan-talent-2026/services/firestore.googleapis.com:enable 200
+[debug] [2026-12-14T06:40:13.613Z] <<< [apiv2][body] POST https://serviceusage.googleapis.com/v1/projects/ramanujan-talent-2026/services/firestore.googleapis.com:enable [omitted]
+[info] i  firestore: ensuring required API firestore.googleapis.com is enabled... 
+[debug] [2026-12-14T06:40:23.629Z] Checked if tokens are valid: true, expires at: 1797233907414
+[debug] [2026-12-14T06:40:23.629Z] Checked if tokens are valid: true, expires at: 1797233907414
+[debug] [2026-12-14T06:40:23.629Z] >>> [apiv2][query] GET https://firestore.googleapis.com/v1/projects/ramanujan-talent-2026/databases/(default) [none]
+[debug] [2026-12-14T06:40:25.114Z] <<< [apiv2][status] GET https://firestore.googleapis.com/v1/projects/ramanujan-talent-2026/databases/(default) 404
+[debug] [2026-12-14T06:40:25.114Z] <<< [apiv2][body] GET https://firestore.googleapis.com/v1/projects/ramanujan-talent-2026/databases/(default) {"error":{"code":404,"message":"Project 'ramanujan-talent-2026' or database '(default)' does not exist.","status":"NOT_FOUND"}}
+[info] i  firestore: Creating the new Firestore database (default)... 
+[debug] [2026-12-14T06:40:25.115Z] Checked if tokens are valid: true, expires at: 1797233907414
+[debug] [2026-12-14T06:40:25.115Z] Checked if tokens are valid: true, expires at: 1797233907414
+[debug] [2026-12-14T06:40:25.115Z] >>> [apiv2][query] POST https://firestore.googleapis.com/v1/projects/ramanujan-talent-2026/databases databaseId=%28default%29
+[debug] [2026-12-14T06:40:25.115Z] >>> [apiv2][body] POST https://firestore.googleapis.com/v1/projects/ramanujan-talent-2026/databases {"locationId":"nam5","type":"FIRESTORE_NATIVE","databaseEdition":"STANDARD","deleteProtectionState":"DELETE_PROTECTION_DISABLED","pointInTimeRecoveryEnablement":"POINT_IN_TIME_RECOVERY_DISABLED"}
+[debug] [2026-12-14T06:40:26.309Z] <<< [apiv2][status] POST https://firestore.googleapis.com/v1/projects/ramanujan-talent-2026/databases 200
+[debug] [2026-12-14T06:40:26.309Z] <<< [apiv2][body] POST https://firestore.googleapis.com/v1/projects/ramanujan-talent-2026/databases {"name":"projects/ramanujan-talent-2026/databases/(default)/operations/PrIs0q4m3au0Ta11a8hQiBAqNW1hbgQiBRAa1taQEAbY_p_VCAsKJxo","metadata":{"@type":"type.googleapis.com/google.firestore.admin.v1.CreateDatabaseMetadata"},"done":true,"response":{"@type":"type.googleapis.com/google.firestore.admin.v1.Database","name":"projects/ramanujan-talent-2026/databases/(default)","uid":"8850c86b-75ad-4db4-abdd-26aed22cb23e","createTime":"2026-12-14T06:42:29.055946Z","updateTime":"2026-12-14T06:42:29.055946Z","locationId":"nam5","type":"FIRESTORE_NATIVE","concurrencyMode":"PESSIMISTIC","versionRetentionPeriod":"3600s","earliestVersionTime":"2026-12-14T06:42:29.055946Z","appEngineIntegrationMode":"DISABLED","keyPrefix":"s","pointInTimeRecoveryEnablement":"POINT_IN_TIME_RECOVERY_DISABLED","deleteProtectionState":"DELETE_PROTECTION_DISABLED","databaseEdition":"STANDARD","freeTier":true,"realtimeUpdatesMode":"REALTIME_UPDATES_MODE_ENABLED","etag":"IJ7108Ol0pgDMMrz0sOl0pgD"}}
+[debug] [2026-12-14T06:40:26.310Z] Checked if tokens are valid: true, expires at: 1797233907414
+[debug] [2026-12-14T06:40:26.310Z] Checked if tokens are valid: true, expires at: 1797233907414
+[debug] [2026-12-14T06:40:26.310Z] >>> [apiv2][query] GET https://firestore.googleapis.com/v1/projects/ramanujan-talent-2026/databases/(default)/operations/PrIs0q4m3au0Ta11a8hQiBAqNW1hbgQiBRAa1taQEAbY_p_VCAsKJxo [none]
+[debug] [2026-12-14T06:40:26.754Z] <<< [apiv2][status] GET https://firestore.googleapis.com/v1/projects/ramanujan-talent-2026/databases/(default)/operations/PrIs0q4m3au0Ta11a8hQiBAqNW1hbgQiBRAa1taQEAbY_p_VCAsKJxo 200
+[debug] [2026-12-14T06:40:26.754Z] <<< [apiv2][body] GET https://firestore.googleapis.com/v1/projects/ramanujan-talent-2026/databases/(default)/operations/PrIs0q4m3au0Ta11a8hQiBAqNW1hbgQiBRAa1taQEAbY_p_VCAsKJxo {"name":"projects/ramanujan-talent-2026/databases/(default)/operations/PrIs0q4m3au0Ta11a8hQiBAqNW1hbgQiBRAa1taQEAbY_p_VCAsKJxo","metadata":{"@type":"type.googleapis.com/google.firestore.admin.v1.CreateDatabaseMetadata"},"done":true,"response":{"@type":"type.googleapis.com/google.firestore.admin.v1.Database","name":"projects/ramanujan-talent-2026/databases/(default)","uid":"8850c86b-75ad-4db4-abdd-26aed22cb23e","createTime":"2026-12-14T06:42:29.055946Z","updateTime":"2026-12-14T06:42:29.055946Z","locationId":"nam5","type":"FIRESTORE_NATIVE","concurrencyMode":"PESSIMISTIC","versionRetentionPeriod":"3600s","earliestVersionTime":"2026-12-14T06:42:29.055946Z","appEngineIntegrationMode":"DISABLED","keyPrefix":"s","pointInTimeRecoveryEnablement":"POINT_IN_TIME_RECOVERY_DISABLED","deleteProtectionState":"DELETE_PROTECTION_DISABLED","databaseEdition":"STANDARD","freeTier":true,"realtimeUpdatesMode":"REALTIME_UPDATES_MODE_ENABLED","etag":"IPTt78Ol0pgDMMrz0sOl0pgD"}}
+[info] i  firestore: reading indexes from firestore.indexes.json... 
+[info] i  cloud.firestore: checking firestore.rules for compilation errors... 
+[debug] [2026-12-14T06:40:26.756Z] Checked if tokens are valid: true, expires at: 1797233907414
+[debug] [2026-12-14T06:40:26.756Z] Checked if tokens are valid: true, expires at: 1797233907414
+[debug] [2026-12-14T06:40:26.756Z] >>> [apiv2][query] POST https://firebaserules.googleapis.com/v1/projects/ramanujan-talent-2026:test [none]
+[debug] [2026-12-14T06:40:26.756Z] >>> [apiv2][body] POST https://firebaserules.googleapis.com/v1/projects/ramanujan-talent-2026:test [omitted]

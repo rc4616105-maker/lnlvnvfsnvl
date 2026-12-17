@@ -1,0 +1,133 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // This security rules file assumes the following data structures
+    // for the Ramanujan Talent Test zero-login registration & hall
+    // ticket lookup portal:
+    //
+    // Collection: registrations
+    // Document ID: auto-generated registration ID ({regId})
+    // Fields (all required on create and update; createdAt is immutable):
+    //   - rollNumber: string (1..20 chars) - assigned roll number or 'PENDING'
+    //   - rollNumberLower: string (1..20 chars) - lowercase roll number for lookup
+    //   - name: string (2..120 chars) - student full name
+    //   - nameLower: string (2..120 chars) - lowercase student name
+    //   - gender: string ('Male' | 'Female' | 'Other')
+    //   - dob: string (matches ^(0[1-9]|[12][0-9]|3[01])-(0[1-9]|1[0-2])-[0-9]{4}$) - date of birth (DD-MM-YYYY)
+    //   - fatherName: string (2..120 chars) - father/guardian name
+    //   - studentClass: string ('Class 6' | 'Class 7' | 'Class 8' | 'Class 9' | 'Class 10') - class/grade
+    //   - schoolName: string (2..150 chars) - school name
+    //   - phone: string (matches ^[6-9][0-9]{9}$) - 10-digit Indian mobile number
+    //   - address: string (5..300 chars) - residential address
+    //   - aadhar: string (matches ^[0-9]{12}$) - 12-digit Aadhar number
+    //   - photoData: string (1..48000 chars) - base64-encoded student photo
+    //   - room: string (0..20 chars) - assigned exam room (or empty string)
+    //   - createdAt: timestamp (must equal request.time on create; immutable on update) - server creation time
+    //
+    // Document: meta/counters
+    // Fields (all required):
+    //   - total: int (>= 1; must increment by +1 on update)
+    //   - classSeq: map (<= 50 entries) - per-class roll sequence counters
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Validate required fields exist
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    // Validate that the document contains only the allowed fields
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    // Validate string length bounds
+    function validStringLength(value, minLen, maxLen) {
+      return value is string &&
+             value.size() >= minLen &&
+             value.size() <= maxLen;
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidRegistration(data) {
+      let requiredFields = [
+        'rollNumber', 'rollNumberLower', 'name', 'nameLower', 'gender',
+        'dob', 'fatherName', 'studentClass', 'schoolName', 'phone', 'address',
+        'aadhar', 'photoData', 'room', 'createdAt'
+      ];
+      return hasOnlyAllowedFields(requiredFields) &&
+             hasRequiredFields(requiredFields) &&
+             validStringLength(data.rollNumber, 1, 20) &&
+             validStringLength(data.rollNumberLower, 1, 20) &&
+             validStringLength(data.name, 2, 120) &&
+             validStringLength(data.nameLower, 2, 120) &&
+             data.gender is string &&
+             data.gender in ['Male', 'Female', 'Other'] &&
+             data.dob is string &&
+             data.dob.matches('^(0[1-9]|[12][0-9]|3[01])-(0[1-9]|1[0-2])-[0-9]{4}$') &&
+             validStringLength(data.fatherName, 2, 120) &&
+             data.studentClass is string &&
+             data.studentClass in ['Class 6', 'Class 7', 'Class 8', 'Class 9', 'Class 10'] &&
+             validStringLength(data.schoolName, 2, 150) &&
+             data.phone is string &&
+             data.phone.matches('^[6-9][0-9]{9}$') &&
+             validStringLength(data.address, 5, 300) &&
+             data.aadhar is string &&
+             data.aadhar.matches('^[0-9]{12}$') &&
+             validStringLength(data.photoData, 1, 48000) &&
+             data.room is string &&
+             data.room.size() <= 20 &&
+             data.createdAt is timestamp &&
+             (resource == null ? data.createdAt == request.time : data.createdAt == resource.data.createdAt);
+    }
+
+    function isValidCounter(data) {
+      let counterFields = ['total', 'classSeq'];
+      return hasOnlyAllowedFields(counterFields) &&
+             hasRequiredFields(counterFields) &&
+             data.total is int &&
+             data.total >= 1 &&
+             data.classSeq is map &&
+             data.classSeq.size() <= 50;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Public zero-login registration, hall ticket lookup, and prototype Admin Panel edits
+    match /registrations/{regId} {
+      allow read: if true;
+      allow create: if isValidRegistration(request.resource.data);
+      allow update: if isValidRegistration(request.resource.data);
+      // Prototype: allows delete for the passcode-gated Admin Panel; lock down with Firebase Auth in production
+      allow delete: if true;
+    }
+
+    // Atomic room & roll number counters
+    match /meta/counters {
+      allow get: if true;
+      allow list, delete: if false;
+      allow create: if isValidCounter(request.resource.data);
+      allow update: if isValidCounter(request.resource.data) &&
+                       (resource == null || request.resource.data.total == resource.data.total + 1);
+    }
+
+    // Default deny all other paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
